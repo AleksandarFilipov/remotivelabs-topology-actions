@@ -35,7 +35,7 @@ RemotiveBus, the default CAN driver, needs it; one that uses
 does not.
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/setup@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/setup@v2
   with:
     remotivebus: true
 ```
@@ -53,7 +53,7 @@ Manager, and the Tools Manager each RemotiveCLI, against signed checksums.
 ## Usage
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/setup@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/setup@v2
   with:
     # Exact RemotiveCLI version, the default outside a workspace. Empty: the latest release, on a runner with none yet.
     # Default: ""
@@ -76,8 +76,8 @@ The version that runs is the output `cli-version`.
 With [`auth`](../auth/README.md) and [`build`](../build/README.md):
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/setup@<commit-sha>
-- uses: remotivelabs/remotivelabs-topology-actions/auth@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/setup@v2
+- uses: remotivelabs/remotivelabs-topology-actions/auth@v2
   with:
     auth_token: ${{ secrets.MY_RL_TOKEN }}
     organization: ${{ secrets.MY_RL_ORG }}

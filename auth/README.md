@@ -19,7 +19,7 @@ To build and run a topology, the account needs the RemotiveTopology Executor rol
 ## Usage
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/auth@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/auth@v2
   with:
     # A RemotiveCloud service-account access token.
     # Required

@@ -32,7 +32,7 @@ This keeps the action format-agnostic and lets each source repo own its own URL 
 ## Usage
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@v2
   with:
     # GitHub App ID for the docs-sync App.
     # Required
@@ -88,7 +88,7 @@ publish-docs:
         TARGET_SUBPATH: apis-static/python/remotivelabs/topology
       run: bash scripts/package-versioned-docs.sh /tmp/pdoc /tmp/docs-bundle.tar.gz
 
-    - uses: remotivelabs/remotivelabs-topology-actions/sync-docs@<commit-sha>
+    - uses: remotivelabs/remotivelabs-topology-actions/sync-docs@v2
       with:
         app-id: ${{ secrets.DOCS_PUSH_APP_ID }}
         private-key: ${{ secrets.DOCS_PUSH_PRIVATE_KEY }}
@@ -110,7 +110,7 @@ For non-versioned content (e.g. schema docs in Phase 1), the packaging step just
     generate-schema-doc apps/topology/schemas/topology.schema.json rendered/topology.html
     tar czf /tmp/schema-docs.tar.gz -C rendered .
 
-- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@v2
   with:
     app-id: ${{ secrets.DOCS_PUSH_APP_ID }}
     private-key: ${{ secrets.DOCS_PUSH_PRIVATE_KEY }}
@@ -131,7 +131,7 @@ Same action, different target. Stage the schemas under their published filenames
     cp apps/topology/schemas/topology.schema.json /tmp/apis-stage/schemas/topology.json
     tar czf /tmp/schemas-to-apis.tar.gz -C /tmp/apis-stage .
 
-- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/sync-docs@v2
   with:
     app-id: ${{ secrets.DOCS_PUSH_APP_ID }}
     private-key: ${{ secrets.DOCS_PUSH_PRIVATE_KEY }}

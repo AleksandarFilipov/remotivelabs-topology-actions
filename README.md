@@ -22,16 +22,30 @@ Used by RemotiveLabs' own release workflows, and changed to suit them:
 
 ## Versioning
 
-Pin an action by the full SHA of a commit on `main`, as GitHub recommends for third-party actions: a
-tag can be moved, a commit cannot. Move the pin by hand to a newer commit; a comment can say which
-one it is:
+The actions are released together, as tags on `main`: `vX.Y.Z` for a release, and the major tag
+`vX`, which moves to the newest release of that major version. Pin one of them:
+
+- `@v2`: the newest release whose inputs and outputs are compatible; a change that is not is a new
+  major version.
+- `@v2.0.0`: one release, which never moves.
+- The full SHA of a commit on `main`, as GitHub recommends for third-party actions, for a change
+  that is not released yet; a comment can say which one it is.
 
 ```yaml
-- uses: remotivelabs/remotivelabs-topology-actions/setup@<commit-sha> # main, 2026-11-25
-- uses: remotivelabs/remotivelabs-topology-actions/auth@<commit-sha>
-- uses: remotivelabs/remotivelabs-topology-actions/build@<commit-sha>
+- uses: remotivelabs/remotivelabs-topology-actions/setup@v2
+- uses: remotivelabs/remotivelabs-topology-actions/auth@v2
+- uses: remotivelabs/remotivelabs-topology-actions/build@v2.0.0
+- uses: remotivelabs/remotivelabs-topology-actions/build@<commit-sha> # main, 2026-12-12
 ```
 
-The `v1` tag is kept for `generate` as it was, and gets nothing new.
+To release, tag a commit on `main` and push the tag; the `release` workflow makes the GitHub
+release, with notes generated from the pull requests since the last one, and moves the major tag:
+
+```bash
+git tag v2.0.0 && git push origin v2.0.0
+```
+
+The `v1` tag is kept for `generate` as it was, and gets nothing new: the actions release as `v2`
+and up.
 
 See each action's README for full input documentation and usage examples.
